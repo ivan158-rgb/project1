@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Истории и советы — Зимняя Сказка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        <span>Зимняя Сказка</span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Главная</a>
+        <a href="movies.html" target="_blank" rel="noopener noreferrer">Фильмы ↗</a>
+        <a href="recipes.html" target="_blank" rel="noopener noreferrer">Блюда и напитки ↗</a>
+        <a href="places.html" target="_blank" rel="noopener noreferrer">Места отдыха ↗</a>
+        <a href="stories.html" class="active">Истории</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggleSnowBtn" class="icon-btn active" title="Включить/выключить снег">
+          <span class="btn-label">Снег</span>
+        </button>
+        <button id="openFavoritesBtn" class="icon-btn" title="Открыть избранное">
+          <span class="btn-label">Избранное</span>
+          <span id="favoritesCount" class="badge">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section page-main">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Голоса праздника</span>
+          <h1>Истории и советы читателей</h1>
+        </div>
+      </div>
+
+      <div class="community-layout">
+        <form id="storyForm" class="story-form">
+          <h3>Поделиться своей историей</h3>
+          <p class="form-hint">Расскажите о семейной традиции, курьёзе или полезном новогоднем лайфхаке.</p>
+
+          <div class="form-group">
+            <label for="storyAuthor">Ваше имя</label>
+            <input type="text" id="storyAuthor" placeholder="Например, Алина" required maxlength="40" />
+          </div>
+
+          <div class="form-group">
+            <label for="storyCategory">Рубрика</label>
+            <select id="storyCategory">
+              <option value="История">Новогодняя история</option>
+              <option value="Совет">Полезный совет</option>
+              <option value="Традиция">Семейная традиция</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="storyTitle">Заголовок</label>
+            <input type="text" id="storyTitle" placeholder="Коротко о главном" required maxlength="80" />
+          </div>
+
+          <div class="form-group">
+            <label for="storyText">Текст</label>
+            <textarea
+              id="storyText"
+              rows="4"
+              placeholder="Напишите вашу историю или совет..."
+              required
+              maxlength="700"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Опубликовать </button>
+        </form>
+
+        <div class="stories-feed-wrapper">
+          <div class="feed-controls">
+            <div class="filter-bar compact" id="storyFilters">
+              <button class="filter-btn active" data-filter="all">Все</button>
+              <button class="filter-btn" data-filter="История">Истории</button>
+              <button class="filter-btn" data-filter="Совет">Советы</button>
+              <button class="filter-btn" data-filter="Традиция">Традиции</button>
+            </div>
+
+            <select id="storySort" class="sort-select" aria-label="Сортировка">
+              <option value="newest">Сначала новые</option>
+              <option value="popular">Популярные</option>
+            </select>
+          </div>
+
+          <div id="storiesList" class="stories-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Зимняя Сказка</strong> — раздел историй и советов.</p>
+      <a href="index.html" class="back-top">← На главную</a>
+    </div>
+  </footer>
+
+  <aside id="favoritesDrawer" class="drawer hidden" aria-label="Избранное">
+    <div class="drawer-backdrop" data-close="drawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Ваше избранное</h3>
+        <button id="closeFavoritesBtn" class="close-mini" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="favoritesList" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>

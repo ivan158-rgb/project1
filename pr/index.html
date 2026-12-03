@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зимняя Сказка — Главная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        <span>Зимняя Сказка</span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="movies.html" target="_blank" rel="noopener noreferrer">Фильмы ↗</a>
+        <a href="recipes.html" target="_blank" rel="noopener noreferrer">Блюда и напитки ↗</a>
+        <a href="places.html" target="_blank" rel="noopener noreferrer">Места отдыха ↗</a>
+        <a href="stories.html" target="_blank" rel="noopener noreferrer">Истории ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggleSnowBtn" class="icon-btn active" title="Включить/выключить снег">
+           <span class="btn-label">Снег</span>
+        </button>
+        <button id="openFavoritesBtn" class="icon-btn" title="Открыть избранное">
+           <span class="btn-label">Избранное</span>
+          <span id="favoritesCount" class="badge">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный экран с таймером -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">Новогодний и рождественский путеводитель</span>
+      <h1>Создай своё самое уютное зимнее чудо</h1>
+      <p class="hero-subtitle">
+        <strong>«Зимняя Сказка»</strong> — это пространство для тех, кто хочет заранее поймать
+        праздничное настроение: от выбора кино на вечер и проверенных рецептов до маршрутов
+        на каникулы и живых историй читателей.
+      </p>
+
+      <div class="countdown-box">
+        <p class="countdown-title" id="countdownTitle">До Нового года осталось:</p>
+        <div class="countdown-grid">
+          <div class="time-unit">
+            <span id="days">00</span>
+            <small>дней</small>
+          </div>
+          <div class="time-unit">
+            <span id="hours">00</span>
+            <small>часов</small>
+          </div>
+          <div class="time-unit">
+            <span id="minutes">00</span>
+            <small>минут</small>
+          </div>
+          <div class="time-unit">
+            <span id="seconds">00</span>
+            <small>секунд</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#sections" class="btn btn-primary">Перейти к разделам</a>
+        <a href="stories.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Поделиться историей ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- О сайте -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">О проекте</span>
+          <h2>Зачем мы собрали этот гид</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <div class="about-icon">🕯️</div>
+          <h3>Атмосфера без лишней суеты</h3>
+          <p>
+            Вместо десятков разрозненных вкладок — аккуратные тематические подборки,
+            разбитые по настроению, времени и формату отдыха.
+          </p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-icon">⭐</div>
+          <h3>Единое «Избранное»</h3>
+          <p>
+            Сохраняйте фильмы, рецепты и направления на любой странице — они сразу появятся
+            в вашей общей праздничной коллекции.
+          </p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-icon">💬</div>
+          <h3>Живое сообщество</h3>
+          <p>
+            Делитесь семейными традициями, новогодними лайфхаками и тёплыми воспоминаниями,
+            чтобы вдохновлять других гостей сайта.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Переходы по разделам в новых окнах -->
+  <section id="sections" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Навигация</span>
+          <h2>Разделы сайта</h2>
+        </div>
+        <p class="section-note"></p>
+      </div>
+
+      <div class="portal-grid">
+        <a href="movies.html" target="_blank" rel="noopener noreferrer" class="portal-card">
+          <div class="portal-emoji">🎬</div>
+          <h3>Атмосферные фильмы</h3>
+          <p>Подборка зимней классики и уютных историй с фильтрами по настроению и рулеткой случайного выбора.</p>
+          <span class="portal-link">Открыть фильмы ↗</span>
+        </a>
+
+        <a href="recipes.html" target="_blank" rel="noopener noreferrer" class="portal-card">
+          <div class="portal-emoji">🍊</div>
+          <h3>Блюда и напитки</h3>
+          <p>Горячее, закуски, десерты и согревающие напитки с пошаговыми рецептами и чек-листом ингредиентов.</p>
+          <span class="portal-link">Открыть рецепты ↗</span>
+        </a>
+
+        <a href="places.html" target="_blank" rel="noopener noreferrer" class="portal-card">
+          <div class="portal-emoji">🏔️</div>
+          <h3>Места для отдыха</h3>
+          <p>Горнолыжные курорты, уютные домики в лесу и праздничные города для незабываемых зимних каникул.</p>
+          <span class="portal-link">Открыть маршруты ↗</span>
+        </a>
+
+        <a href="stories.html" target="_blank" rel="noopener noreferrer" class="portal-card">
+          <div class="portal-emoji">🎄</div>
+          <h3>Истории и советы</h3>
+          <p>Читайте рассказы и лайфхаки других людей, ставьте лайки и публикуйте собственные новогодние истории.</p>
+          <span class="portal-link">Открыть ленту ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Зимняя Сказка</strong> — пусть этот Новый год будет тёплым и светлым.</p>
+      <a href="#sections" class="back-top">К разделам ↑</a>
+    </div>
+  </footer>
+
+  <!-- Панель Избранного -->
+  <aside id="favoritesDrawer" class="drawer hidden" aria-label="Избранное">
+    <div class="drawer-backdrop" data-close="drawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Ваше избранное</h3>
+        <button id="closeFavoritesBtn" class="close-mini" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="favoritesList" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>

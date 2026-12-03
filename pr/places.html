@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Места отдыха — Зимняя Сказка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        <span>Зимняя Сказка</span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Главная</a>
+        <a href="movies.html" target="_blank" rel="noopener noreferrer">Фильмы ↗</a>
+        <a href="recipes.html" target="_blank" rel="noopener noreferrer">Блюда и напитки ↗</a>
+        <a href="places.html" class="active">Места отдыха</a>
+        <a href="stories.html" target="_blank" rel="noopener noreferrer">Истории ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggleSnowBtn" class="icon-btn active" title="Включить/выключить снег">
+          <span class="btn-label">Снег</span>
+        </button>
+        <button id="openFavoritesBtn" class="icon-btn" title="Открыть избранное">
+          <span class="btn-label">Избранное</span>
+          <span id="favoritesCount" class="badge">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section page-main">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Зимние каникулы</span>
+          <h1>Куда поехать на праздники</h1>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="placeFilters">
+        <button class="filter-btn active" data-filter="all">Все форматы</button>
+        <button class="filter-btn" data-filter="Горы и лыжи">Горы и лыжи</button>
+        <button class="filter-btn" data-filter="Уютный домик">Уютный домик</button>
+        <button class="filter-btn" data-filter="Праздничный город">Праздничный город</button>
+      </div>
+
+      <div id="placesGrid" class="cards-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Зимняя Сказка</strong> — раздел зимних маршрутов.</p>
+      <a href="index.html" class="back-top">← На главную</a>
+    </div>
+  </footer>
+
+  <aside id="favoritesDrawer" class="drawer hidden" aria-label="Избранное">
+    <div class="drawer-backdrop" data-close="drawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Ваше избранное</h3>
+        <button id="closeFavoritesBtn" class="close-mini" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="favoritesList" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
